@@ -1,0 +1,176 @@
+/* Boulder Civic Map — field-guide / cartographic aesthetic */
+
+:root {
+  /* paper + ink */
+  --paper: oklch(0.972 0.014 82);
+  --paper-2: oklch(0.948 0.018 82);
+  --paper-3: oklch(0.918 0.020 82);
+  --rule:  oklch(0.78 0.020 80);
+  --rule-soft: oklch(0.86 0.018 80);
+  --ink:   oklch(0.22 0.018 60);
+  --ink-2: oklch(0.42 0.018 60);
+  --ink-3: oklch(0.60 0.015 60);
+
+  /* topic palette — moss / slate / terracotta / pine / rust / plum */
+  --t-housing:        oklch(0.55 0.12 45);
+  --t-housing-bg:     oklch(0.93 0.045 55);
+  --t-transport:      oklch(0.42 0.085 245);
+  --t-transport-bg:   oklch(0.92 0.030 245);
+  --t-openspace:      oklch(0.44 0.085 145);
+  --t-openspace-bg:   oklch(0.93 0.040 145);
+  --t-climate:        oklch(0.48 0.070 195);
+  --t-climate-bg:     oklch(0.93 0.030 195);
+  --t-safety:         oklch(0.50 0.130 25);
+  --t-safety-bg:      oklch(0.93 0.040 25);
+  --t-arts:           oklch(0.46 0.100 325);
+  --t-arts-bg:        oklch(0.93 0.035 325);
+
+  /* signal color (only used when tone=opinionated) */
+  --flag:    oklch(0.56 0.180 30);
+  --flag-bg: oklch(0.93 0.060 35);
+
+  /* type */
+  --serif: "Newsreader", "Source Serif Pro", Georgia, serif;
+  --sans:  "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono:  "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--paper);
+  font-family: var(--sans);
+  color: var(--ink);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+.civic {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.civic h1, .civic h2, .civic h3, .civic .display {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+
+.civic .mono { font-family: var(--mono); font-feature-settings: "ss01", "ss02"; }
+.civic .smallcap {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.civic .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* topographic legend rule — like a map scale bar */
+.civic .legend-rule {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em;
+  color: var(--ink-3); text-transform: uppercase;
+}
+.civic .legend-rule::before, .civic .legend-rule::after {
+  content: ""; flex: 1; height: 1px;
+  background: repeating-linear-gradient(90deg, var(--rule) 0 6px, transparent 6px 9px);
+}
+
+/* a single thin rule */
+.civic hr.r1 { border: 0; border-top: 1px solid var(--rule); margin: 0; }
+.civic hr.r2 { border: 0; border-top: 1px dashed var(--rule); margin: 0; }
+.civic hr.r3 { border: 0; border-top: 1px solid var(--rule-soft); margin: 0; }
+
+/* topic chip */
+.civic .chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 24px; padding: 0 10px; border-radius: 999px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em;
+  background: var(--paper-2); color: var(--ink-2);
+  border: 1px solid var(--rule-soft);
+  white-space: nowrap; cursor: pointer; user-select: none;
+  transition: background .12s, border-color .12s, color .12s;
+}
+.civic .chip:hover { background: var(--paper-3); }
+.civic .chip[data-active="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.civic .chip .swatch { width: 8px; height: 8px; border-radius: 2px; }
+
+/* field-mark — like a map legend key, used on body names */
+.civic .field-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 4px;
+  font-family: var(--mono); font-size: 10px; font-weight: 600;
+  color: var(--paper); letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+/* card */
+.civic .card {
+  background: var(--paper);
+  border: 1px solid var(--rule-soft);
+  border-radius: 4px;
+  padding: 16px;
+}
+
+/* flag (opinionated only) */
+.civic .flag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em;
+  color: var(--flag);
+  padding: 3px 8px 3px 6px; border-radius: 3px;
+  background: var(--flag-bg);
+  border-left: 2px solid var(--flag);
+}
+
+.civic .pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 22px; padding: 0 9px; border-radius: 11px;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.04em;
+  background: var(--paper-2); color: var(--ink-2);
+  border: 1px solid var(--rule-soft);
+}
+
+.civic button.ghost {
+  background: transparent; border: 1px solid var(--rule);
+  border-radius: 3px; padding: 7px 14px; font-family: var(--mono);
+  font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink); cursor: pointer;
+  transition: background .12s, border-color .12s;
+}
+.civic button.ghost:hover { background: var(--paper-2); border-color: var(--ink-2); }
+
+.civic button.solid {
+  background: var(--ink); border: 1px solid var(--ink);
+  border-radius: 3px; padding: 8px 14px; font-family: var(--mono);
+  font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--paper); cursor: pointer; font-weight: 500;
+}
+.civic button.solid:hover { background: oklch(from var(--ink) calc(l + 0.06) c h); }
+
+/* margin annotation (italic serif) */
+.civic .margin-note {
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  color: var(--ink-2); font-size: 13.5px; line-height: 1.55;
+}
+
+/* underline link */
+.civic a, .civic .link {
+  color: var(--ink); cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--rule);
+  text-underline-offset: 3px; text-decoration-thickness: 1px;
+  background: none; border: 0; padding: 0; font: inherit;
+}
+.civic a:hover, .civic .link:hover { text-decoration-color: var(--ink); }
+
+/* scroll containers — hide chrome scrollbar */
+.civic .scroll { scrollbar-width: none; }
+.civic .scroll::-webkit-scrollbar { display: none; }
